@@ -74,6 +74,17 @@
 
 </div>
     <p id="status">Welcome, Adventurer!</p>
+<div id="controls">
+
+    <button onclick="movePlayer(0, -1)">▲</button>
+
+    <div>
+        <button onclick="movePlayer(-1, 0)">◀</button>
+        <button onclick="movePlayer(0, 1)">▼</button>
+        <button onclick="movePlayer(1, 0)">▶</button>
+    </div>
+
+</div>
 
 <script>
     const player = document.getElementById("player");
