@@ -75,6 +75,14 @@
 #controls button:active {
     background: #2469d8;
 }
+#npc {
+    position: absolute;
+    top: 150px;
+    left: 70%;
+    font-size: 35px;
+    cursor: pointer;
+    z-index: 2;
+}
     </style>
 </head>
 
@@ -94,6 +102,7 @@
     <div class="rock" style="top: 180px; left: 160px;">🪨</div>
     <div class="rock" style="top: 80px; left: 250px;">🪨</div>
 
+<div id="npc" onclick="talkToNPC()">🧝</div>
     <div id="player">🧙</div>
 
 </div>
@@ -155,6 +164,32 @@
                 break;
         }
     });
+function talkToNPC() {
+
+    const npc = document.getElementById("npc");
+
+    const playerRect = player.getBoundingClientRect();
+    const npcRect = npc.getBoundingClientRect();
+
+    const playerX = playerRect.left + playerRect.width / 2;
+    const playerY = playerRect.top + playerRect.height / 2;
+
+    const npcX = npcRect.left + npcRect.width / 2;
+    const npcY = npcRect.top + npcRect.height / 2;
+
+    const distance = Math.hypot(
+        playerX - npcX,
+        playerY - npcY
+    );
+
+    if (distance < 80) {
+        statusText.textContent =
+            "Forest Elf: Welcome, adventurer! A great mystery lies beyond this forest...";
+    } else {
+        statusText.textContent =
+            "You are too far away! Move closer to the elf.";
+    }
+}
 </script>
 
 </body>
